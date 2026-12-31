@@ -63,12 +63,3 @@ car_price_predictor/
    python -m unittest discover -s tests -v
    ```
 
----
-
-## Deployment
-
-This project is ready for deployment on platforms such as **Render**, **Railway**, or **Heroku** using [Procfile](Procfile) (`web: gunicorn app:app`):
-
-- **Build Command:** `pip install -r requirements.txt`
-- **Start Command:** `gunicorn app:app --bind 0.0.0.0:$PORT`
-- **Health Check Path:** `/health`
