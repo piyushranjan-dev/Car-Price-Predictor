@@ -1,0 +1,14 @@
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.git/
+.gitignore
+.env
+tests/
+train.py
+Quikr Analysis.ipynb
+quikr_car.csv
+README.md
+Procfile

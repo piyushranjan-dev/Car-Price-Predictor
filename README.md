@@ -63,3 +63,14 @@ car_price_predictor/
    python -m unittest discover -s tests -v
    ```
 
+---
+
+## Deployment (Vercel)
+
+The repository includes [vercel.json](vercel.json), [.vercelignore](.vercelignore), and [.python-version](.python-version) (`3.14`) for deploying directly from GitHub on **Vercel**:
+
+1. Push your repository to GitHub (`git push -u origin main`).
+2. In **Vercel → Add New... → Project**, import your GitHub repository.
+3. Leave the default **Flask** settings and click **Deploy**.
+
+
