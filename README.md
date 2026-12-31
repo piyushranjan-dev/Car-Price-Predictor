@@ -1,0 +1,74 @@
+# Car Price Predictor
+
+A full-stack machine learning web application built with **Flask**, **scikit-learn**, and a modern responsive UI to estimate the resale value of used cars in Indian Rupees (`₹`).
+
+**Author:** `piyushranjan-dev` (`piyushranjan2905@gmail.com`)
+
+---
+
+## Features
+
+- **Resale Price Prediction (`POST /predict`)**: Predicts used-car resale value from brand, model, purchase year, fuel type, and kilometres driven using a `scikit-learn` `ColumnTransformer` + `LinearRegression` pipeline.
+- **Cascading Brand & Model Selection**: Dynamically filters valid models per brand and displays fuel-type hints from the dataset.
+- **Comparable Market Listings**: Returns up to 4 closest historical listings from `Cleaned_Car_data.csv` alongside each valuation.
+- **Validation & Safety Guards**: Validates all inputs (returning structured `400` JSON errors), formats values in Indian numbering (`₹4,16,109`), and floors negative extrapolations at `₹0`.
+- **Session Comparison History**: Saves recent estimates in `sessionStorage` so you can reload and compare configurations.
+- **REST Endpoints**:
+  - `GET /` — Interactive web UI
+  - `POST /predict` — JSON or form-data price prediction + comparable listings
+  - `GET /api/models?company=<Brand>` — Model list for a brand (or full mapping)
+  - `GET /health` — Health check and dataset summary
+
+---
+
+## Project Structure
+
+```text
+car_price_predictor/
+├── app.py                     # Flask backend & validation API
+├── train.py                   # Reproducible model training script
+├── LinearRegressionModel.pkl  # Serialized scikit-learn pipeline
+├── Cleaned_Car_data.csv       # Cleaned training & comparable listings dataset
+├── requirements.txt           # Production & local Python dependencies
+├── Procfile                   # WSGI entry point for deployment (gunicorn app:app)
+├── static/css/style.css       # Custom dark-slate responsive UI styles
+├── templates/index.html       # Frontend interface
+└── tests/test_app.py          # Automated endpoint & validation unit tests
+```
+
+---
+
+## Running Locally (VS Code / Terminal)
+
+1. **Create & activate a virtual environment** (if not already active):
+   ```powershell
+   python -m venv venv
+   .\venv\Scripts\Activate.ps1
+   ```
+2. **Install dependencies:**
+   ```powershell
+   pip install -r requirements.txt
+   ```
+3. **Start the server:**
+   ```powershell
+   python app.py
+   ```
+   Open **http://127.0.0.1:5001** in your browser. (You can override the port with `$env:PORT="5002"`.)
+4. **(Optional) Retrain the model:**
+   ```powershell
+   python train.py
+   ```
+5. **Run unit tests:**
+   ```powershell
+   python -m unittest discover -s tests -v
+   ```
+
+---
+
+## Deployment
+
+This project is ready for deployment on platforms such as **Render**, **Railway**, or **Heroku** using [Procfile](Procfile) (`web: gunicorn app:app`):
+
+- **Build Command:** `pip install -r requirements.txt`
+- **Start Command:** `gunicorn app:app --bind 0.0.0.0:$PORT`
+- **Health Check Path:** `/health`
