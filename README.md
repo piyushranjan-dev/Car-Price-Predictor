@@ -2,7 +2,8 @@
 
 A full-stack machine learning web application built with **Flask**, **scikit-learn**, and a modern responsive UI to estimate the resale value of used cars in Indian Rupees (`₹`).
 
-**Author:** `piyushranjan-dev` (`piyushranjan2905@gmail.com`)
+**Author:** `piyushranjan-dev` (`piyushranjan2905@gmail.com`)  
+**Live Deployment:** [car-price-predictor-two-fawn.vercel.app](https://car-price-predictor-two-fawn.vercel.app/)
 
 ---
 
@@ -66,6 +67,8 @@ car_price_predictor/
 ---
 
 ## Deployment (Vercel)
+
+**Live URL:** https://car-price-predictor-two-fawn.vercel.app/
 
 The repository includes [vercel.json](vercel.json), [.vercelignore](.vercelignore), and [.python-version](.python-version) (`3.14`) for deploying directly from GitHub on **Vercel**:
 
